@@ -1,0 +1,5 @@
+PRD-0001;Cimento CP-II 50kg;38.90;120;30
+PRD-0042;Tinta Latex 18L;189.90;45;10
+PRD-0100;Argamassa AC-III 20kg;29.50;8;50
+PRD-0005;Parafuso 5mm (caixa);12.00;80;20
+PRD-0010;Lixa d'agua 220;3.50;5;20

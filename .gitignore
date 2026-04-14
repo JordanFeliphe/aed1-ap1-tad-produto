@@ -1,0 +1,24 @@
+# Claude Code
+.claude/
+
+# Binarios compilados
+*.exe
+*.o
+*.obj
+*.out
+teste_produto
+teste_arquivo
+
+# VS Code (mantem c_cpp_properties.json para o IntelliSense)
+.vscode/*
+!.vscode/c_cpp_properties.json
+
+# Arquivos temporarios
+*.log
+*.tmp
+*~
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
