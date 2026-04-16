@@ -3,14 +3,6 @@
 #include <string.h>
 #include "produto.h"
 
-/*
- * TAD Produto - Implementacao
- *
- * A definicao da struct fica somente neste arquivo.
- * Assim os campos ficam protegidos: nenhum codigo de fora
- * pode acessa-los diretamente, apenas pelas funcoes publicas.
- */
-
 struct Produto {
     char codigo[20];
     char nome[100];
@@ -26,8 +18,6 @@ Produto* produto_criar(const char* codigo, const char* nome, double preco, int q
         return NULL;
     }
 
-    /* Copia segura: limita o tamanho ao do campo de destino
-     * e garante o terminador nulo no final. */
     strncpy(p->codigo, codigo, sizeof(p->codigo) - 1);
     p->codigo[sizeof(p->codigo) - 1] = '\0';
 
@@ -72,7 +62,6 @@ int produto_get_quantidade(const Produto* p) {
 
 int produto_adicionar_estoque(Produto* p, int qtd) {
     if (p == NULL) return 0;
-    /* Regra de negocio: nao faz sentido adicionar zero ou negativo. */
     if (qtd <= 0) return 0;
     p->quantidade += qtd;
     return 1;

@@ -4,14 +4,6 @@
 #include <assert.h>
 #include "../parte1_tad/produto.h"
 
-/*
- * Testes do TAD Produto
- *
- * Cada funcao prepara seus proprios dados (fixture),
- * executa a operacao testada e verifica o resultado com assert.
- * Se qualquer assert falhar, o programa para e indica o erro.
- */
-
 void teste_criar_e_destruir(void) {
     Produto* p = produto_criar("PRD-0001", "Cimento CP-II 50kg", 38.90, 120, 30);
     assert(p != NULL);
@@ -36,7 +28,6 @@ void teste_get_quantidade(void) {
 void teste_adicionar_estoque_valido(void) {
     Produto* p = produto_criar("PRD-0005", "Parafuso 5mm (caixa)", 12.00, 80, 20);
 
-    /* Adiciona 50 unidades a um estoque de 80: deve ficar 130. */
     int resultado = produto_adicionar_estoque(p, 50);
     assert(resultado == 1);
     assert(produto_get_quantidade(p) == 130);
@@ -48,12 +39,10 @@ void teste_adicionar_estoque_valido(void) {
 void teste_adicionar_estoque_invalido(void) {
     Produto* p = produto_criar("PRD-0006", "Fita Isolante 20m", 7.50, 60, 15);
 
-    /* Valor negativo: deve ser rejeitado e a quantidade nao muda. */
     int resultado = produto_adicionar_estoque(p, -10);
     assert(resultado == 0);
     assert(produto_get_quantidade(p) == 60);
 
-    /* Valor zero: tambem deve ser rejeitado. */
     resultado = produto_adicionar_estoque(p, 0);
     assert(resultado == 0);
     assert(produto_get_quantidade(p) == 60);
@@ -63,7 +52,6 @@ void teste_adicionar_estoque_invalido(void) {
 }
 
 void teste_estoque_baixo_sim(void) {
-    /* Quantidade 5 menor que minimo 20: estoque baixo. */
     Produto* p = produto_criar("PRD-0010", "Lixa d'agua 220", 3.50, 5, 20);
     assert(produto_estoque_baixo(p) == 1);
     produto_destruir(p);
@@ -71,7 +59,6 @@ void teste_estoque_baixo_sim(void) {
 }
 
 void teste_estoque_baixo_nao(void) {
-    /* Quantidade 100 maior que minimo 30: estoque normal. */
     Produto* p = produto_criar("PRD-0011", "Prego 17x27 (kg)", 18.00, 100, 30);
     assert(produto_estoque_baixo(p) == 0);
     produto_destruir(p);

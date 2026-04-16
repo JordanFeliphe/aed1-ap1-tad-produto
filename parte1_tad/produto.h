@@ -1,14 +1,6 @@
 #ifndef PRODUTO_H
 #define PRODUTO_H
 
-/*
- * TAD Produto - Interface
- *
- * Este arquivo declara o tipo Produto e as operacoes disponiveis.
- * O usuario do TAD nao conhece os campos internos: trabalha apenas
- * com um ponteiro opaco, garantindo o encapsulamento.
- */
-
 typedef struct Produto Produto;
 
 /* Cria um novo produto na memoria dinamica.

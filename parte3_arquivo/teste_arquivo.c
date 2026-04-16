@@ -5,16 +5,6 @@
 
 #define MAX_LINHA 256
 
-/*
- * Leitura de produtos a partir do arquivo dados.txt
- *
- * Formato esperado por linha:
- *   codigo;nome;preco;quantidade;estoque_min
- *
- * A leitura usa fgets (linha inteira) e strtok para separar
- * os campos pelo delimitador ";". Evita scanf de proposito.
- */
-
 int main(void) {
     FILE* arquivo = fopen("dados.txt", "r");
     if (arquivo == NULL) {
@@ -28,10 +18,8 @@ int main(void) {
     printf("========== LEITURA DE PRODUTOS DO ARQUIVO ==========\n\n");
 
     while (fgets(linha, MAX_LINHA, arquivo) != NULL) {
-        /* Remove a quebra de linha do final, se houver. */
         linha[strcspn(linha, "\n")] = '\0';
 
-        /* Quebra a linha nos pontos-e-virgula e pega cada campo. */
         char* codigo    = strtok(linha, ";");
         char* nome      = strtok(NULL, ";");
         char* s_preco   = strtok(NULL, ";");
@@ -43,7 +31,6 @@ int main(void) {
             continue;
         }
 
-        /* Converte os campos numericos para os tipos corretos. */
         double preco = atof(s_preco);
         int quantidade = atoi(s_qtd);
         int estoque_min = atoi(s_est_min);

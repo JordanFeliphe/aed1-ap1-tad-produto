@@ -14,11 +14,9 @@ tad_produto/
 │   └── produto.c          Implementacao (struct + funcoes)
 ├── parte2_testes/         Parte 2: testes com fixtures
 │   └── teste_produto.c
-├── parte3_arquivo/        Parte 3: leitura de arquivo
-│   ├── teste_arquivo.c
-│   └── dados.txt
-└── relatorio/             Parte 4: relatorio
-    └── relatorio.md
+└── parte3_arquivo/        Parte 3: leitura de arquivo
+    ├── teste_arquivo.c
+    └── dados.txt
 ```
 
 ## Como compilar e rodar
